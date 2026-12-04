@@ -34,6 +34,17 @@
 <noscript><p style="color:#fff;padding:20px">Vui lòng bật JavaScript hoặc gọi 096.182.5358.</p></noscript>
 <script>
 (function () {
+  // 04/12/2026: thư viện chuyển sang web chính. Link dự án cũ (?p=...) tự chuyển; link tải (?page=dl&t=...) và quản trị vẫn chạy ở đây.
+  var q = new URLSearchParams(location.search), pg = (q.get('page') || '').toLowerCase();
+  if (!pg) {
+    var slug = (q.get('p') || q.get('du_an') || '').replace(/[^a-z0-9-]/g, '');
+    var src = q.get('src') || q.get('utm_source') || 'tailieu-cu';
+    location.replace('https://ducthobds.vn/cong-cu/tai-lieu/' + (slug ? slug + '/' : '') + '?utm_source=' + encodeURIComponent(src));
+    return;
+  }
+})();
+(function () {
+  if (!new URLSearchParams(location.search).get('page')) return;
   var EXEC = 'https://script.google.com/macros/s/AKfycbxuOAHmFwSU1b8Xb-Z7zXFOxBL4UZWqrUp4h6u8Cn8QD5qbjyTJZUD2l88ZDJl8qqDtmw/exec';
   var target = EXEC + location.search;            // giữ nguyên ?p=, ?src=, ?page=dl&t=
   var app = document.getElementById('app'), load = document.getElementById('load'), slow = document.getElementById('slow');
